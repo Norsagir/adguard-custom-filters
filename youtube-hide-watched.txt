@@ -1,7 +1,7 @@
 ! Title: Hide YT watched videos
 ! Description: Hide watched videos (90% and up) from Home, Subscriptions Channels and Watch
-! Version: 2026.08.01
-! Last modified: 2026-08-01 13:05
+! Version: 2026.08.20
+! Last modified: 2026-08-20 22:03
 ! Expires: 2 weeks (update frequency)
 ! Homepage: https://github.com/Norsagir/adguard-custom-filters
 ! License: https://github.com/Norsagir/adguard-custom-filters/blob/main/LICENSE.md
@@ -70,6 +70,8 @@ youtube.com##[page-subtype="channels"] ytd-thumbnail-overlay-resume-playback-ren
 
 ! Subscriptions
 ! ACTUAL GUI
+[$path=/feed/subscriptions]m.youtube.com## ytm-rich-item-renderer:has(.ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
+! OLD GUI until 2026-08-20
 [$path=/feed/subscriptions]m.youtube.com## ytm-rich-item-renderer:has(.ytmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
 ! OLD GUI until 2026-08-01
 [$path=/feed/subscriptions]m.youtube.com## ytm-rich-item-renderer:has(.YtmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
@@ -80,6 +82,8 @@ youtube.com##[page-subtype="channels"] ytd-thumbnail-overlay-resume-playback-ren
 
 ! Channels - Videos tab
 ! ACTUAL GUI
+[$path=/videos]m.youtube.com## ytm-rich-item-renderer:has(.ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
+! OLD GUI until 2026-08-20
 [$path=/videos]m.youtube.com## ytm-rich-item-renderer:has(.ytmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
 ! OLD GUI until 2026-08-01
 [$path=/videos]m.youtube.com## ytm-rich-item-renderer:has(.YtmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
@@ -88,6 +92,11 @@ youtube.com##[page-subtype="channels"] ytd-thumbnail-overlay-resume-playback-ren
 
 ! Channels - Home of a channel
 !! ACTUAL GUI
+! For you category
+[$path=/@]m.youtube.com## ytm-video-card-renderer:has(.ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
+! Other categories
+[$path=/@]m.youtube.com## ytm-compact-video-renderer:has(.ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
+!! OLD GUI until 2026-08-20
 ! For you category
 [$path=/@]m.youtube.com## ytm-video-card-renderer:has(.ytmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
 ! Other categories
@@ -102,6 +111,8 @@ youtube.com##[page-subtype="channels"] ytd-thumbnail-overlay-resume-playback-ren
 
 ! Watch
 ! ACTUAL GUI
+[$path=/watch]m.youtube.com## ytm-video-with-context-renderer:has(.ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
+! OLD GUI until 2026-08-20
 [$path=/watch]m.youtube.com## ytm-video-with-context-renderer:has(.ytmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
 ! OLD GUI until 2026-08-01
 [$path=/watch]m.youtube.com## ytm-video-with-context-renderer:has(.YtmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress:is([style="width: 100%;"],[style^="width: 9"]:not([style^="width: 9%"])))
