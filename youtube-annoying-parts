@@ -1,7 +1,7 @@
 ! Title: Hide YouTube annoying parts
 ! Description: Hide some annoying parts of Youtube website (other than Shorts and Watched)
-! Version: 2026.12.16
-! Last modified: 2026-12-16 14:15
+! Version: 2026.12.17
+! Last modified: 2026-12-17 11:10
 ! Expires: 2 weeks (update frequency)
 ! Homepage: https://github.com/Norsagir/adguard-custom-filters
 ! License: https://github.com/Norsagir/adguard-custom-filters/blob/main/LICENSE.md
@@ -15,6 +15,11 @@
 !! Subscriptions
 ! Most Relevant shelf (EN/FR)
 youtube.com##[page-subtype="subscriptions"] ytd-rich-shelf-renderer:contains(/pertinentes|relevant/)
+
+!! Home
+! Promotional banners
+youtube.com##[page-subtype="home"] ytd-statement-banner-renderer
+youtube.com##[page-subtype="home"] ytd-banner-promo-renderer
 
 
 
